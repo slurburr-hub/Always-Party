@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0414">
+<title>Always Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Prompt:wght@400;500&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{min-height:100%}
+body{font-family:'Prompt','Kanit',sans-serif;color:#fff;background:#0a0414;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(60% 40% at 0% 0%,rgba(150,20,110,.65),transparent 70%),
+ radial-gradient(55% 40% at 100% 5%,rgba(10,90,120,.6),transparent 70%),
+ radial-gradient(70% 45% at 100% 100%,rgba(75,30,160,.7),transparent 70%),
+ linear-gradient(180deg,#14061f,#0b0416 60%,#1a0a2e)}
+.bokeh i{position:fixed;z-index:0;border-radius:50%;background:rgba(255,255,255,.07);filter:blur(2px)}
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;text-align:center;
+ padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.cap{font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;letter-spacing:.3em;color:#31e6f0;text-shadow:0 0 8px #19c5d6}
+h1{font-family:'Kanit',sans-serif;font-weight:800;font-size:clamp(30px,9vw,46px);line-height:1.2;margin:2px 0 8px;
+ text-shadow:0 0 12px rgba(255,255,255,.55),0 0 26px rgba(255,47,158,.45)}
+h1 b{color:#ff3fa4;text-shadow:0 0 14px #ff2f9e,0 0 34px #ff2f9e}
+.stage{position:relative;width:100%;aspect-ratio:1;margin-top:6px}
+.wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 0 16px rgba(255,47,158,.75))}
+.st{font-family:'Kanit',sans-serif;font-weight:800;font-size:25px;fill:#fff;stroke:#2a0a4a;stroke-width:7px;stroke-linejoin:round;paint-order:stroke;dominant-baseline:central}
+.hub{font-family:'Kanit',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.bulb{filter:drop-shadow(0 0 4px currentColor)}
+.spinning .bulb.y{animation:tw .35s infinite alternate}
+.spinning .bulb.w{animation:tw .35s .35s infinite alternate}
+@keyframes tw{from{opacity:1}to{opacity:.25}}
+.pointer{position:absolute;left:50%;top:-3.5%;width:8.6%;margin-left:-4.3%;z-index:3;
+ filter:drop-shadow(0 4px 6px rgba(0,0,0,.5)) drop-shadow(0 0 10px #ff2f9e)}
+.pointer svg{display:block;width:100%;transform-origin:50% 92%}
+.mascot{position:absolute;right:-3%;bottom:-9%;width:25%;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.sub{margin-top:38px;color:#cdb8ff;font-size:15px}
+.go{margin-top:22px;font-family:'Kanit',sans-serif;font-weight:700;font-size:24px;color:#fff;padding:14px 60px;border-radius:999px;
+ border:3px solid #fff;background:linear-gradient(180deg,#ff4fb0,#ff1f8e);cursor:pointer;
+ box-shadow:0 0 0 3px rgba(255,47,158,.45),0 0 28px rgba(255,47,158,.8),inset 0 -4px 0 rgba(0,0,0,.15);transition:transform .1s}
+.go:active{transform:scale(.96)}
+.go:disabled{filter:saturate(.6) brightness(.8)}
+.foot{margin-top:20px;display:flex;gap:12px;justify-content:center;align-items:center;font-size:14px;color:#cdb8ff}
+.snd{padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;cursor:pointer}
+.snd.off{opacity:.45;text-decoration:line-through}
+.ov{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(8,2,16,.75);backdrop-filter:blur(6px);padding:24px}
+.ov.show{display:flex}
+.card{width:100%;max-width:340px;text-align:center;padding:22px 20px 24px;border-radius:28px;border:3px solid #ff2f9e;
+ background:linear-gradient(180deg,#2a0f4a,#15062a);box-shadow:0 0 40px rgba(255,47,158,.6);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.card img{width:130px}
+.card small{display:block;color:#cdb8ff;margin-top:4px}
+.card h2{font-family:'Kanit',sans-serif;font-weight:800;font-size:30px;line-height:1.3;margin:8px 0 6px;color:#ffd93d;text-shadow:0 0 14px rgba(255,217,61,.5)}
+.card .go{font-size:20px;padding:10px 44px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.spinning .bulb{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bokeh"><i style="left:78%;top:6%;width:70px;height:70px"></i><i style="left:-4%;top:62%;width:60px;height:60px"></i><i style="left:84%;top:40%;width:34px;height:34px"></i></div>
+
+<main class="app" id="app">
+  <div class="cap">ALWAYS PARTY GAME</div>
+  <h1>วงล้อ <b>ALWAYS</b> สายแข็ง</h1>
+
+  <div class="stage">
+    <div class="pointer" id="pointer">
+      <svg viewBox="0 0 60 82"><path d="M30 2C46 2 58 13 58 29C58 47 38 62 30 80C22 62 2 47 2 29C2 13 14 2 30 2Z" fill="#ff2fa0" stroke="#fff" stroke-width="3"/><circle cx="30" cy="29" r="10" fill="#fff"/></svg>
+    </div>
+    <svg class="wheel" id="wheel" viewBox="0 0 720 720"></svg>
+    <img class="mascot" src="assets/mascot.png" alt="">
+  </div>
+
+  <p class="sub">ดื่มด้วยกัน...มันส์กว่า!</p>
+  <button class="go" id="go">หมุนเลย!</button>
+  <div class="foot"><span>หมุนแล้ว <span id="cnt">0</span> ครั้ง</span><button class="snd" id="snd">เสียงหมุน</button></div>
+</main>
+
+<div class="ov" id="ov">
+  <div class="card">
+    <img src="assets/mascot.png" alt="">
+    <small>วงล้อบอกว่า...</small>
+    <h2 id="res"></h2>
+    <button class="go" id="ok">เยี่ยม!</button>
+  </div>
+</div>
+
+<script>
+// แก้ข้อความ/สีของวงล้อได้ที่นี่ (\n = ขึ้นบรรทัดใหม่)
+const ITEMS=[
+ {t:"หมดแก้วจ้า\nไม่ต้องรอใคร",c:"#ff3b5c"},
+ {t:"อยู่ไหน\nชอบจับ",c:"#ff8c1a"},
+ {t:"อยากให้ใคร\nทำอะไร\nใช้เลย",c:"#ffd21f"},
+ {t:"จ่ายค่า\nกับแกล้ม\n50 จ้ะ",c:"#2fcf62"},
+ {t:"เพียงๆ\n1 ช็อตแบบๆ",c:"#19b8ff"},
+ {t:"ยกครึ่งแก้ว\nคนเดียวจ้ะ",c:"#5a66f0"},
+ {t:"ปลุกบรรยากาศ\nสนุกๆ",c:"#b25cf5"},
+ {t:"คนขวา\nยกแทนจ้ะ",c:"#ff2fa0"},
+ {t:"สั่งใครก็ได้\nให้ยกแทน\nไปเลย",c:"#3b82f6"},
+ {t:"กกต.\nชนแก้วรอบวง",c:"#20b8a6"},
+ {t:"พี่ไม่ว่าง\nคนตรงข้าม\nยกแทนหน่อย",c:"#ff6ea0"},
+ {t:"เอ๊ะ-\nยกทั้งวงเลย",c:"#ff7a14"}
+];
+const N=ITEMS.length,SEG=360/N,CX=360;
+const P=(a,r)=>[CX+r*Math.sin(a*Math.PI/180),CX-r*Math.cos(a*Math.PI/180)];
+
+function build(){
+  let s=`<circle cx="360" cy="360" r="352" fill="#0d0314" stroke="#ff2f9e" stroke-width="7"/>`;
+  for(let i=0;i<24;i++){const [x,y]=P(i*15,324);const y2=i%2===0;
+    s+=`<circle class="bulb ${y2?'y':'w'}" cx="${x}" cy="${y}" r="7" fill="${y2?'#ffd93d':'#fff'}" style="color:${y2?'#ffd93d':'#fff'}"/>`;}
+  s+=`<circle cx="360" cy="360" r="300" fill="#fff"/><g id="rot">`;
+  ITEMS.forEach((it,i)=>{
+    const a=i*SEG,[x1,y1]=P(a-SEG/2,295),[x2,y2]=P(a+SEG/2,295);
+    s+=`<path d="M360 360L${x1} ${y1}A295 295 0 0 1 ${x2} ${y2}Z" fill="${it.c}" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>`;
+    const flip=a>=180,rr=flip?-170:170,L=it.t.split("\n"),lh=27;
+    s+=`<g transform="translate(360 360) rotate(${a-90+(flip?180:0)})"><text class="st" text-anchor="middle">`+
+       L.map((l,k)=>`<tspan x="${rr}" y="${(k-(L.length-1)/2)*lh}">${l}</tspan>`).join("")+`</text></g>`;
+    const up=a>90&&a<270;
+    s+=`<g transform="translate(360 360) rotate(${a}) translate(0 -262)"><image href="assets/mascot_small.png" x="-28" y="-28" width="56" height="56" ${up?'transform="rotate(180)"':''}/></g>`;
+  });
+  s+=`</g>
+  <circle cx="360" cy="360" r="99" fill="#0f0420" stroke="#ff2f9e" stroke-width="6"/>
+  <circle cx="360" cy="360" r="88" fill="none" stroke="#31e6f0" stroke-width="4"/>
+  <text class="hub" x="360" y="326" font-size="31" fill="#ffd93d">วงล้อ</text>
+  <text class="hub" x="360" y="364" font-size="36" fill="#ff3fa4" style="filter:drop-shadow(0 0 6px #ff2f9e)">ALWAYS</text>
+  <text class="hub" x="360" y="402" font-size="31" fill="#31e6f0">สายแข็ง</text>`;
+  document.getElementById('wheel').innerHTML=s;
+}
+build();
+
+const rotG=document.getElementById('rot'),app=document.getElementById('app'),
+  go=document.getElementById('go'),cnt=document.getElementById('cnt'),
+  pin=document.querySelector('#pointer svg'),snd=document.getElementById('snd');
+let rot=0,spinning=false,count=0,soundOn=true,AC=null;
+
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();}catch(e){}}
+function beep(f,d,v,type){if(!soundOn||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);}
+function fanfare(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25,.15),i*130));}
+function wiggle(){try{pin.animate([{transform:'rotate(0)'},{transform:'rotate(-16deg)'},{transform:'rotate(0)'}],{duration:110});}catch(e){}}
+
+snd.onclick=()=>{soundOn=!soundOn;snd.classList.toggle('off',!soundOn);};
+
+function spin(){
+  if(spinning)return;spinning=true;go.disabled=true;app.classList.add('spinning');ac();
+  const idx=Math.floor(Math.random()*N),jit=(Math.random()-.5)*SEG*.7;
+  const cur=((rot%360)+360)%360;
+  const delta=360*(5+Math.floor(Math.random()*3))+((360-idx*SEG-cur)%360+360)%360+jit;
+  const start=rot,dur=5200,t0=performance.now();let lastTick=Math.floor((start+15)/SEG);
+  (function frame(now){
+    const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4),ang=start+delta*e;
+    rotG.setAttribute('transform',`rotate(${ang} 360 360)`);
+    const k=Math.floor((ang+15)/SEG);
+    if(k!==lastTick){lastTick=k;beep(1000+Math.random()*120,.05,.12);wiggle();}
+    if(p<1)requestAnimationFrame(frame);else done(start+delta,idx);
+  })(t0);
+}
+function done(r,idx){
+  rot=r;spinning=false;go.disabled=false;app.classList.remove('spinning');
+  count++;cnt.textContent=count;
+  document.getElementById('res').textContent=ITEMS[idx].t.replace(/\n/g,' ');
+  document.getElementById('ov').classList.add('show');
+  fanfare();try{navigator.vibrate&&navigator.vibrate([80,40,80]);}catch(e){}
+}
+go.onclick=spin;
+document.getElementById('ok').onclick=()=>document.getElementById('ov').classList.remove('show');
+</script>
+</body>
+</html>

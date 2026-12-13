@@ -1,0 +1,7 @@
+{
+  "appId": "com.always.party",
+  "appName": "Always Party",
+  "webDir": "www",
+  "backgroundColor": "#0a0414",
+  "android": { "backgroundColor": "#0a0414" }
+}

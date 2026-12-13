@@ -12,12 +12,21 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: npm install
+      - name: Prepare project
+        run: |
+          [ -f package.json ] || npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets@3
+          printf '%s' '{"appId":"com.always.party","appName":"Always Party","webDir":"www","backgroundColor":"#0a0414"}' > capacitor.config.json
       - run: npx cap add android
-      - run: npx capacitor-assets generate --android
+      - name: Generate icons
+        continue-on-error: true
+        run: npx capacitor-assets generate --android
       - run: npx cap sync android
-      - name: Lock portrait
-        run: sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+      - name: Set app name and lock portrait
+        run: |
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Always Party</string>|; s|<string name="title_activity_main">.*</string>|<string name="title_activity_main">Always Party</string>|' android/app/src/main/res/values/strings.xml
+          sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+          cat android/app/src/main/res/values/strings.xml
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
